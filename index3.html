@@ -1,0 +1,357 @@
+﻿
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <link rel="icon" type="image/jpeg" href="icon2.png" />
+
+  <script
+    src="https://kit.fontawesome.com/a14ae32021.js"
+    crossorigin="anonymous"
+  ></script>
+
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>KAI-NOT</title>
+
+  <link href="css/default.css" type="text/css" rel="stylesheet" />
+
+  <script type="text/javascript" src="js/jquery.js"></script>
+  <script type="text/javascript" src="js/garden.js"></script>
+  <script type="text/javascript" src="js/functions.js"></script>
+
+  <style type="text/css">
+
+    @font-face {
+      font-family: digit;
+      src: url("digital-7_mono.ttf") format("truetype");
+    }
+
+    /* Main Background */
+    body {
+      background-color: #080808 !important;
+      color: #ffffff;
+    }
+
+    #mainWrapper {
+      background-color: #080808;
+      opacity: 0;
+      transition: opacity 1.5s ease;
+      color: #ffffff;
+    }
+
+    #mainWrapper.show {
+      opacity: 1;
+    }
+
+    #content {
+      color: #ffffff;
+    }
+
+    #code {
+      color: #e0e0e0;
+    }
+
+    .comments {
+      color: #a64d79;
+    }
+
+    /* Fullscreen Heart Screen */
+    #heartScreen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #080808;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    /* Heart Button */
+    .heart-wrapper {
+      position: relative;
+      width: 120px;
+      height: 110px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: heartbeat 1.2s infinite;
+      transition: transform 0.3s;
+      cursor: pointer;
+    }
+
+    .heart-wrapper:hover {
+      transform: scale(1.1);
+    }
+
+    .heart-wrapper i {
+      font-size: 110px;
+      color: #ffffff;
+      filter: drop-shadow(0 0 15px rgba(139, 0, 0, 0.6));
+    }
+
+    .heart-label {
+      position: absolute;
+      top: 48%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 85px;
+      text-align: center;
+      font-family: "Courier New", cursive;
+      font-size: 10px;
+      font-weight: bold;
+      color: rgb(0, 0, 0);
+      letter-spacing: 0;
+      line-height: 1.2;
+      pointer-events: none;
+      text-shadow: 1px 1px 3px black;
+      white-space: normal;
+    }
+
+    /* Heartbeat Animation */
+    @keyframes heartbeat {
+      0%, 50%, 100% {
+        transform: scale(1);
+      }
+
+      25%, 75% {
+        transform: scale(1.15);
+      }
+    }
+
+    /* Heart Message Positioning */
+    #loveHeart {
+      position: relative;
+    }
+
+    #words {
+      box-sizing: border-box;
+      max-width: 100%;
+    }
+
+    #loveu {
+      box-sizing: border-box;
+      width: 180px;
+      max-width: 90%;
+      margin: 0 auto;
+      padding: 0 10px;
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.4;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    #loveu .signature {
+      margin-top: 8px;
+    }
+
+    /* Mobile Adjustments */
+    @media (max-width: 480px) {
+
+      .heart-wrapper {
+        width: 100px;
+        height: 95px;
+      }
+
+      .heart-wrapper i {
+        font-size: 90px;
+      }
+
+      .heart-label {
+        width: 72px;
+        font-size: 9px;
+      }
+
+      #loveu {
+        width: 150px;
+        font-size: 12px;
+        padding: 0 5px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Fullscreen Heart Button -->
+  <div id="heartScreen">
+    <div class="heart-wrapper">
+      <i class="fas fa-heart"></i>
+      <span class="heart-label">I SAID DON'T!</span>
+    </div>
+  </div>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" src="tawws.mp3" preload="auto" loop></audio>
+
+  <!-- Main Content -->
+  <div id="mainWrapper">
+
+    <div id="mainDiv">
+      <div id="content">
+
+        <div id="code">
+
+          <span class="comments">/**</span><br />
+          <span class="space"></span>
+          <span class="comments">*A Love That Remains</span><br />
+          <span class="space"></span>
+          <span class="comments">*/</span><br />
+
+          Some stories aren't meant to last forever.
+          But that doesn't make them any less meaningful.
+          <br />
+
+          <span class="comments">
+            // February 25, 2020, 12:58 Senior High days.
+          </span><br />
+
+          I never knew that a simple feeling would stay with me for so long.
+          Years passed, life happened, and somehow, you remained a part of my story.<br />
+
+          <span class="comments">// Even when you had someone else.</span><br />
+
+          I tried to bury these feelings, but they only grew stronger.<br />
+
+          <span class="comments">
+            // February 25, 2024, 03:37 — a night I’ll never forget.
+          </span><br />
+
+          There were memories I held close, feelings I couldn't quite explain, and moments I wished could last a little longer.<br />
+
+          I carried those feelings through distance, silence, and time.<br />
+
+          <span class="comments">
+            // June 7, 2025, 13:47 — my last confession.
+          </span><br />
+
+          I finally found the courage to tell you what my heart had been keeping for years.<br /><br />
+
+          And somehow, the story I once only imagined became something real.<br />
+
+          For a while, I got to experience what it was like to love you and be loved by you.<br /><br />
+
+          And for that, I'll always be grateful.<br />
+
+          <span class="comments">
+            // November 23, 2026, 17:58 — The day our paths parted.
+          </span><br />
+
+          But not every beautiful story gets the ending we once hoped for.
+
+          Now, things are different. Our paths have taken separate turns, and perhaps the kindest thing I can do is let you walk yours while I learn to walk mine.
+
+          I won't deny what you meant to me, nor will I regret the memories we made.
+
+          I'll always wish you well, even if it's from a distance.
+
+          I'm not going to wait for you, and I'm not asking you to find your way back. But if life ever brings you back to me, if our paths cross again and we find ourselves choosing each other once more, I hope I get the chance to love you all over again. And this time, I'll hold on a little tighter.
+
+          No expectations. No promises to be fulfilled. Just gratitude for what was, acceptance of what is, and the courage to move forward.<br />
+
+          Thank you for being a part of my story, Kai.<br />
+
+          Take care, always.
+
+        </div>
+
+        <div id="loveHeart">
+
+          <canvas id="garden"></canvas>
+
+          <div id="words">
+
+            <div id="messages">
+              당신과 함께했던 모든 시간
+              <br />
+              2468 days 06 hours 15 minutes 13 seconds
+            </div>
+
+            <div id="loveu">
+              You will always have
+              <br />
+              a special place
+              <br />
+              in my heart.
+
+              <div class="signature">- Jun</div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script type="text/javascript">
+
+    // Handles heart click: fade out screen, show content, play music
+    $("#heartScreen .heart-wrapper").click(function () {
+
+      $("#heartScreen").fadeOut();
+      $("#mainWrapper").addClass("show");
+
+      var music = document.getElementById("bgMusic");
+
+      music.play().catch(function (error) {
+        console.log("Music playback was blocked:", error);
+      });
+
+    });
+
+    // Setup initial values and calculate time since the special date
+    var offsetX = $("#loveHeart").width() / 2;
+    var offsetY = $("#loveHeart").height() / 2 - 55;
+
+    var together = new Date(2020, 1, 25, 12, 58, 0, 0);
+
+    if (!document.createElement("canvas").getContext) {
+
+      var msg = document.createElement("div");
+
+      msg.id = "errorMsg";
+
+      msg.innerHTML =
+        "Your browser doesn't support HTML5!<br/>Recommend use Chrome 14+/IE 9+/Firefox 7+/Safari 4+";
+
+      document.body.appendChild(msg);
+
+      $("#code").css("display", "none");
+
+      $("#copyright").css({
+        position: "absolute",
+        bottom: "10px"
+      });
+
+      document.execCommand("stop");
+
+    } else {
+
+      setTimeout(function () {
+        startHeartAnimation();
+      }, 5000);
+
+      timeElapse(together);
+
+      setInterval(function () {
+        timeElapse(together);
+      }, 500);
+
+      adjustCodePosition();
+
+      $("#code").typewriter();
+
+    }
+
+  </script>
+
+</body>
+</html>
+
+<!-- Developed @ November 28, 2026, 20:00 -->

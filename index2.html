@@ -1,0 +1,224 @@
+﻿
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <link rel="icon" type="image/jpeg" href="icon.png" />
+    <script
+      src="https://kit.fontawesome.com/a14ae32021.js"
+      crossorigin="anonymous"
+    ></script>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KAI</title>
+
+    <style type="text/css">
+      @font-face {
+        font-family: digit;
+        src: url("digital-7_mono.ttf") format("truetype");
+      }
+
+      #heartScreen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+      }
+
+      .heart-wrapper {
+        position: relative;
+        width: 120px;
+        height: 110px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        animation: heartbeat 1.2s infinite;
+        transition: transform 0.3s;
+        cursor: pointer;
+      }
+
+      .heart-wrapper:hover {
+        transform: scale(1.1);
+      }
+
+      .heart-wrapper i {
+        font-size: 110px;
+        color: violet;
+      }
+
+      .heart-label {
+        position: absolute;
+        top: 48%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 85px;
+        text-align: center;
+        font-family: "Courier New", cursive;
+        font-size: 12px;
+        font-weight: bold;
+        color: white;
+        letter-spacing: 0;
+        line-height: 1.2;
+        pointer-events: none;
+        text-shadow: 1px 1px 2px black;
+        white-space: normal;
+      }
+
+      @keyframes heartbeat {
+        0%, 50%, 100% {
+          transform: scale(1);
+        }
+
+        25%, 75% {
+          transform: scale(1.15);
+        }
+      }
+
+      #mainWrapper {
+        opacity: 0;
+        transition: opacity 1.5s ease;
+      }
+
+      #mainWrapper.show {
+        opacity: 1;
+      }
+
+      @media (max-width: 480px) {
+        .heart-wrapper {
+          width: 100px;
+          height: 95px;
+        }
+
+        .heart-wrapper i {
+          font-size: 90px;
+        }
+
+        .heart-label {
+          width: 72px;
+          font-size: 10px;
+        }
+      }
+    </style>
+
+    <link href="css/default.css" type="text/css" rel="stylesheet" />
+    <script type="text/javascript" src="js/jquery.js"></script>
+    <script type="text/javascript" src="js/garden.js"></script>
+    <script type="text/javascript" src="js/functions.js"></script>
+  </head>
+
+  <body>
+    <!-- Fullscreen Heart Button -->
+    <div id="heartScreen">
+      <div class="heart-wrapper">
+        <i class="fas fa-heart"></i>
+        <span class="heart-label">AGAIN!</span>
+      </div>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" src="ybmh.mp3" preload="auto" loop></audio>
+
+    <!-- Main Content -->
+    <div id="mainWrapper">
+      <div id="mainDiv">
+        <div id="content">
+          <div id="code">
+            <span class="comments">/**</span><br />
+            <span class="space"></span
+            ><span class="comments">*When Love Waits</span><br />
+            <span class="space"></span><span class="comments">*/</span><br />
+            Hey Kai!<br />
+            Idk if you stil remember when this all began<br />
+            <span class="comments"
+              >// February 25, 2020, 12:58 Senior High days.</span
+            ><br />
+            I’ve been yearning for you ever since;<br />
+            <span class="comments">// Even when you had someone else.</span
+            ><br />
+            I tried to bury these feelings, but they only grew stronger.<br />
+            <span class="comments"
+              >// February 25, 2024, 03:37 — a night I’ll never forget.</span
+            ><br />
+            You may not remember it all, but I always will.<br />
+            I’ve loved you through distance, through silence, through time.<br />
+            <span class="comments">// Even when I told myself to let go.</span
+            ><br />
+            Still, my heart kept yearning for you.<br />
+            <span class="comments"
+              >// June 7, 2025, 13:47 — my last confession.</span
+            ><br />
+            I chose to love you, even when I thought I had no place in your
+            heart.<br /><br />
+            And now, here we are — finally giving each other a chance.<br />
+            I’m glad I never gave up on you.<br />
+            I will always love you, bading!
+          </div>
+
+          <div id="loveHeart">
+            <canvas id="garden"></canvas>
+            <div id="words">
+              <div id="messages">
+                내가 미쳐버린 날
+                <div id="elapseClock"></div>
+              </div>
+              <div id="loveu">
+                It has always been you.<br />
+                <div class="signature">- Jun</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="text/javascript">
+      // Handles heart click: fade out screen, show content, play music
+      $("#heartScreen .heart-wrapper").click(function () {
+        $("#heartScreen").fadeOut();
+        $("#mainWrapper").addClass("show");
+
+        var music = document.getElementById("bgMusic");
+        music.play().catch(function (error) {
+          console.log("Music playback was blocked:", error);
+        });
+      });
+
+      // Setup initial values and calculate time since the special date
+      var offsetX = $("#loveHeart").width() / 2;
+      var offsetY = $("#loveHeart").height() / 2 - 55;
+
+      var together = new Date(2020, 1, 25, 12, 58, 0, 0);
+
+      if (!document.createElement("canvas").getContext) {
+        var msg = document.createElement("div");
+        msg.id = "errorMsg";
+        msg.innerHTML =
+          "Your browser doesn't support HTML5!<br/>Recommend use Chrome 14+/IE 9+/Firefox 7+/Safari 4+";
+        document.body.appendChild(msg);
+        $("#code").css("display", "none");
+        $("#copyright").css({ position: "absolute", bottom: "10px" });
+        document.execCommand("stop");
+      } else {
+        setTimeout(function () {
+          startHeartAnimation();
+        }, 5000);
+
+        timeElapse(together);
+
+        setInterval(function () {
+          timeElapse(together);
+        }, 500);
+
+        adjustCodePosition();
+        $("#code").typewriter();
+      }
+    </script>
+  </body>
+</html>
+
+<!-- Developed @ June 15, 2025, 17:45 -->

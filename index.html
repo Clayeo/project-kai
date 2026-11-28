@@ -1,203 +1,165 @@
-﻿<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
-  <head>
-    <link rel="icon" type="image/jpeg" href="icon.png" />
-    <script
-      src="https://kit.fontawesome.com/a14ae32021.js"
-      crossorigin="anonymous"
-    ></script>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>This one is for my Kai</title>
 
-    <style type="text/css">
-      @font-face {
-        font-family: digit;
-        src: url("digital-7_mono.ttf") format("truetype");
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="./icon3.png?v=2">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Choose Your Story</title>
+
+  <script
+    src="https://kit.fontawesome.com/a14ae32021.js"
+    crossorigin="anonymous"
+  ></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: white;
+      font-family: "Courier New", cursive;
+    }
+
+    .container {
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 24px;
+      color: black;
+      margin-bottom: 15px;
+    }
+
+    p {
+      color: #777;
+      margin-bottom: 45px;
+      font-size: 14px;
+    }
+
+    .heart-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 50px;
+      flex-wrap: wrap;
+    }
+
+    .heart-button {
+      position: relative;
+      display: inline-block;
+      width: 120px;
+      height: 110px;
+      text-decoration: none;
+      cursor: pointer;
+      z-index: 10;
+      animation: heartbeat 1.2s infinite;
+      transition: transform 0.3s;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .heart-button:hover {
+      transform: scale(1.1);
+    }
+
+    .heart-button i {
+      font-size: 110px;
+      pointer-events: none;
+    }
+
+    /* PRESS ME - Purple heart */
+    .heart-button:first-child i {
+      color: violet;
+    }
+
+    /* DON'T PRESS ME - Black heart */
+    .heart-button:last-child i {
+      color: black;
+    }
+
+    /* Text positioned inside the heart */
+    .heart-label {
+      position: absolute;
+      top: 48%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 85px;
+      text-align: center;
+      font-family: "Courier New", cursive;
+      font-size: 11px;
+      font-weight: bold;
+      color: white;
+      letter-spacing: 0;
+      line-height: 1.2;
+      pointer-events: none;
+      text-shadow: 1px 1px 2px black;
+      white-space: normal;
+    }
+
+    @keyframes heartbeat {
+      0%, 50%, 100% {
+        transform: scale(1);
       }
 
-      /* Full screen overlay for the animated heart */
-      #heartScreen {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background-color: white;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        z-index: 9999;
+      25%, 75% {
+        transform: scale(1.15);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .heart-container {
+        gap: 30px;
       }
 
-      /* Wrapper to hold heart icon and label together */
-      .heart-wrapper {
-        position: relative;
-        text-align: center;
-        animation: heartbeat 1.2s infinite;
-        transition: transform 0.3s;
+      .heart-button {
+        width: 100px;
+        height: 95px;
       }
 
-      .heart-wrapper:hover {
-        transform: scale(1.1);
+      .heart-button i {
+        font-size: 90px;
       }
 
-      .heart-wrapper i {
-        font-size: 100px;
-        color: violet;
-      }
-
-      /* Label that appears in the center of the heart */
       .heart-label {
-        position: absolute;
-        top: 52%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        font-family: "Courier New", cursive;
-        font-size: 22px;
-        font-weight: bold;
-        color: white;
-        letter-spacing: 1px;
-        pointer-events: none;
-        text-shadow: 0 0 5px #c084fc, 0 0 10px #c084fc, 0 0 15px #a855f7,
-          1px 1px 2px black;
+        width: 72px;
+        font-size: 10px;
       }
+    }
+  </style>
+</head>
 
-      @keyframes heartbeat {
-        0%,
-        50%,
-        100% {
-          transform: scale(1);
-        }
-        25%,
-        75% {
-          transform: scale(1.2);
-        }
-      }
+<body>
 
-      /* Fades in the main content after heart click */
-      #mainWrapper {
-        opacity: 0;
-        transition: opacity 1.5s ease;
-      }
+  <div class="container">
 
-      #mainWrapper.show {
-        opacity: 1;
-      }
-    </style>
+    <h1>Two Stories</h1>
+    <p>Every choice leads to a different story.</p>
 
-    <link href="css/default.css" type="text/css" rel="stylesheet" />
-    <script type="text/javascript" src="js/jquery.js"></script>
-    <script type="text/javascript" src="js/garden.js"></script>
-    <script type="text/javascript" src="js/functions.js"></script>
-  </head>
+    <div class="heart-container">
 
-  <body>
-    <!-- Fullscreen Heart Button with label -->
-    <div id="heartScreen">
-      <div class="heart-wrapper">
+      <!-- PRESS ME -->
+      <a href="./index2.html" class="heart-button" aria-label="Press me">
         <i class="fas fa-heart"></i>
         <span class="heart-label">PRESS ME</span>
-      </div>
+      </a>
+
+      <!-- DON'T PRESS ME -->
+      <a href="./index3.html" class="heart-button" aria-label="Don't press me">
+        <i class="fas fa-heart"></i>
+        <span class="heart-label">DON'T PRESS ME</span>
+      </a>
+
     </div>
 
-    <!-- Background music that plays when heart is pressed -->
-    <audio id="bgMusic" src="ybmh.mp3" preload="auto" loop></audio>
+  </div>
 
-    <!-- Main romantic content hidden initially -->
-    <div id="mainWrapper">
-      <div id="mainDiv">
-        <div id="content">
-          <div id="code">
-            <span class="comments">/**</span><br />
-            <span class="space"></span
-            ><span class="comments">*When Love Waits</span><br />
-            <span class="space"></span><span class="comments">*/</span><br />
-            Hey Kai!<br />
-            Idk if you stil remember when this all began<br />
-            <span class="comments"
-              >// February 25, 2020, 12:58 Senior High days.</span
-            ><br />
-            I’ve been yearning for you ever since;<br />
-            <span class="comments">// Even when you had someone else.</span
-            ><br />
-            I tried to bury these feelings, but they only grew stronger.<br />
-            <span class="comments"
-              >// February 25, 2024, 03:37 — a night I’ll never forget.</span
-            ><br />
-            You may not remember it all, but I always will.<br />
-            I’ve loved you through distance, through silence, through time.<br />
-            <span class="comments">// Even when I told myself to let go.</span
-            ><br />
-            Still, my heart kept yearning for you.<br />
-            <span class="comments"
-              >// June 7, 2025, 13:47 — my last confession.</span
-            ><br />
-            I chose to love you, even when I thought I had no place in your
-            heart.<br /><br />
-            And now, here we are — finally giving each other a chance.<br />
-            I’m glad I never gave up on you.<br />
-            I will always love you, bading!
-          </div>
-          <div id="loveHeart">
-            <canvas id="garden"></canvas>
-            <div id="words">
-              <div id="messages">
-                내가 미쳐버린 날
-                <div id="elapseClock"></div>
-              </div>
-              <div id="loveu">
-                It has always been you.<br />
-                <div class="signature">- Jun</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <script type="text/javascript">
-      // Handles heart click: fade out screen, show content, play music
-      $("#heartScreen i").click(function () {
-        $("#heartScreen").fadeOut();
-        $("#mainWrapper").addClass("show");
-        document.getElementById("bgMusic").play();
-      });
-
-      // Setup initial values and calculate time since the special date
-      var offsetX = $("#loveHeart").width() / 2;
-      var offsetY = $("#loveHeart").height() / 2 - 55;
-
-      // Date of your first love memory: February 25, 2020, 12:58 PM
-      var together = new Date(2020, 1, 25, 12, 58, 0, 0);
-
-      // Check HTML5 canvas support
-      if (!document.createElement("canvas").getContext) {
-        var msg = document.createElement("div");
-        msg.id = "errorMsg";
-        msg.innerHTML =
-          "Your browser doesn't support HTML5!<br/>Recommend use Chrome 14+/IE 9+/Firefox 7+/Safari 4+";
-        document.body.appendChild(msg);
-        $("#code").css("display", "none");
-        $("#copyright").css({ position: "absolute", bottom: "10px" });
-        document.execCommand("stop");
-      } else {
-        // Start heart animation after 5 seconds
-        setTimeout(function () {
-          startHeartAnimation();
-        }, 5000);
-
-        // Begin and update the love timer
-        timeElapse(together);
-        setInterval(function () {
-          timeElapse(together);
-        }, 500);
-
-        // Adjust position of code block and trigger typewriter effect
-        adjustCodePosition();
-        $("#code").typewriter();
-      }
-    </script>
-  </body>
+</body>
 </html>
-
-<!-- Developed @ June 15, 2025, 17:45 -->
